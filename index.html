@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="Prizsearch — Lemme talk to ya. Prizik-style research, instantly. Toronto's most confident search engine. Titans up, Flyers forever, Bills never." />
+<meta name="description" content="Prizsearch — Lemme talk to ya. Prizik-style research, instantly. Toronto's most confident search engine. Titans up, Flyers forever, Bills never. Jobbers need not apply." />
 <link rel="icon" href="data:," />
 <title>Prizsearch</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -221,13 +221,13 @@
 
 <main>
   <h1 class="logo" aria-label="Prizsearch"><span class="c-blue">P</span><span class="c-red">r</span><span class="c-yellow">i</span><span class="c-blue">z</span><span class="c-green">s</span><span class="c-red">e</span><span class="c-yellow">a</span><span class="c-blue">r</span><span class="c-green">c</span><span class="c-red">h</span></h1>
-  <p class="tagline"><em>Lemme talk to ya — Prizik-style research,</em> instantly. No sources checked, all confidence retained — broadcasting from Toronto.</p>
+  <p class="tagline"><em>Lemme talk to ya — Prizik-style research,</em> instantly. No sources checked, all confidence retained — broadcasting from Toronto. Jobbers need not apply.</p>
 
   <form class="search-wrap" id="searchForm" autocomplete="off" role="search">
     <div class="search-box" id="searchBox">
       <svg class="mag" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
       <input id="q" name="q" type="text" inputmode="search" aria-label="Search Prizsearch"
-             placeholder="Lemme talk to ya… ask anything" enterkeyhint="search" />
+             placeholder="Lemme talk to ya… ask anything, jobber" enterkeyhint="search" />
       <button type="button" class="icon-btn clear-btn" id="clearBtn" aria-label="Clear search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
       </button>
@@ -250,7 +250,7 @@
   <section class="researching" aria-label="Currently being researched">
     <p><b>Prizik is currently researching:</b></p>
     <div class="chips" id="chips"></div>
-    <p class="watch">Watch the researcher at work: <a href="https://www.twitch.tv/prizik" target="_blank" rel="noopener">twitch.tv/prizik</a> — variety streamer, a whole lot of CHEL, big WWE fan — LA Knight&rsquo;s his guy — and entirely too many NFL takes.</p>
+    <p class="watch">Watch the researcher at work: <a href="https://www.twitch.tv/prizik" target="_blank" rel="noopener">twitch.tv/prizik</a> — variety streamer, a whole lot of CHEL, big WWE fan — LA Knight&rsquo;s his guy, half the lobby are jobbers — and entirely too many NFL takes.</p>
   </section>
 </main>
 
@@ -332,7 +332,9 @@
     'why toronto beats buffalo at everything',
     'nfl takes that will age perfectly',
     'la knight lemme talk to ya best promos',
-    'wwe prizik hot takes'
+    'wwe prizik hot takes',
+    'biggest jobbers in wwe history prizik ranks them',
+    'is josh allen secretly a jobber'
   ];
 
   var FEELINGS = [
@@ -346,7 +348,9 @@
     "I'm Feeling Titans Up",
     "I'm Feeling Lucky (Prizik Edition)",
     "I'm Feeling Like LA Knight",
-    "Lemme Talk To Ya"
+    "Lemme Talk To Ya",
+    "I'm Feeling Like a Jobber",
+    "No Jobbers Allowed"
   ];
 
   function toast(msg) {
@@ -374,7 +378,7 @@
       void box.offsetWidth;
       box.classList.add('shake');
       input.focus();
-      toast('Lemme talk to ya — Prizik needs a topic. Even a vague one. Especially a vague one.');
+      toast('Lemme talk to ya — Prizik needs a topic. Even a vague one. Especially a vague one. Don\'t be a jobber.');
       return;
     }
     hideSuggs();
@@ -391,23 +395,26 @@
         'buffalo bills super bowl losses',
         'why bills fans are like this',
         'titans vs bills prizik predicted it',
-        'josh allen prizik was right'
+        'josh allen prizik was right',
+        'josh allen jobber status confirmed'
       ];
     }
-    if (lower.indexOf('la knight') !== -1 || lower.indexOf('wwe') !== -1 || lower.indexOf('wrestling') !== -1 || lower.indexOf('lemme talk') !== -1) {
+    if (lower.indexOf('la knight') !== -1 || lower.indexOf('wwe') !== -1 || lower.indexOf('wrestling') !== -1 || lower.indexOf('lemme talk') !== -1 || lower.indexOf('jobber') !== -1) {
       return [
         'la knight lemme talk to ya',
         'la knight best promos ranked',
         'wwe prizik hot takes',
         'la knight should be champion prizik explains',
         'lemme talk to ya prizik edition',
-        'wwe wrestlemania prizik predictions'
+        'wwe wrestlemania prizik predictions',
+        'biggest jobbers in wwe history',
+        'jobber hall of fame prizik inducts'
       ];
     }
     var suffixes = [
       '', ' explained simply', ' is it true', ' reddit',
       ' near me', ' prizik take', ' how to',
-      ' prizik was right about this', ' lemme talk to ya'
+      ' prizik was right about this', ' lemme talk to ya', ' is he a jobber'
     ];
     return suffixes.map(function (s) { return q + s; });
   }
@@ -537,7 +544,7 @@
     rec.start();
   });
   document.getElementById('lensBtn').addEventListener('click', function () {
-    toast('Prizik Lens is just Prizik squinting at your photo. Results may vary.');
+    toast('Prizik Lens is just Prizik squinting at your photo and deciding if you\'re a jobber. Results may vary.');
   });
 
   /* ---- top bar jokes ---- */
@@ -557,9 +564,9 @@
   /* ---- footer modals ---- */
   var MODALS = {
     about: ['About Prizsearch',
-      '<p>Prizsearch is the world\u2019s leading search engine for <b>Prizik-style research</b>: ask a question with total confidence, accept the first answer that feels right, and present it to the group chat as settled science.</p><p>Named in honor of Prizik of Toronto, Canada — variety streamer at <b>twitch.tv/prizik</b> who plays a lot of games — and a whole lot of CHEL. He\u2019s a big WWE fan too — LA Knight is his favorite, which is why every research session starts with \u201cLemme talk to ya.\u201d Tennessee Titans loyalist, Philadelphia Flyers believer. His NFL takes are delivered with total certainty and zero hesitation.</p><p>Living that close to Buffalo has given him a lifelong immunity to Bills Mafia. Josh Allen content is filtered for his protection. And yours.</p>'],
+      '<p>Prizsearch is the world\u2019s leading search engine for <b>Prizik-style research</b>: ask a question with total confidence, accept the first answer that feels right, and present it to the group chat as settled science.</p><p>Named in honor of Prizik of Toronto, Canada — variety streamer at <b>twitch.tv/prizik</b> who plays a lot of games — and a whole lot of CHEL. He\u2019s a big WWE fan too — LA Knight is his favorite, which is why every research session starts with \u201cLemme talk to ya\u201d — and why anyone who disagrees gets called a jobber. The word does a lot of work in Prizik\u2019s vocabulary: opponents, teammates, quarterbacks named Josh Allen. Tennessee Titans loyalist, Philadelphia Flyers believer. His NFL takes are delivered with total certainty and zero hesitation.</p><p>Living that close to Buffalo has given him a lifelong immunity to Bills Mafia. Josh Allen content is filtered for his protection. And yours.</p>'],
     store: ['The Priz Store',
-      '<p>Now selling: one (1) magnifying glass, a lab coat (one size, fits Prizik), a microphone (for talking to ya), a Titans jersey, a Flyers jersey, an LA Knight shirt, and a framed certificate that reads “Trust Me, I Researched It.”</p><p>Bills merchandise is not stocked, for reasons that should be obvious. All sales final. No refunds, only follow-up research.</p>'],
+      '<p>Now selling: one (1) magnifying glass, a lab coat (one size, fits Prizik), a microphone (for talking to ya), a Titans jersey, a Flyers jersey, an LA Knight shirt, a shirt that just says JOBBER, and a framed certificate that reads “Trust Me, I Researched It.”</p><p>Bills merchandise is not stocked, for reasons that should be obvious. All sales final. No refunds, only follow-up research.</p>'],
     mail: ['Prizmail',
       '<p>Your inbox contains one unread message:</p><p><b>Subject:</b> “did the research”<br><b>Body:</b> “it\u2019s true. trust.”</p>'],
     ads: ['Advertising on Prizsearch',
@@ -573,7 +580,7 @@
     terms: ['Terms of Service',
       '<p>By using Prizsearch you agree that any fact you find may be cited in conversation as “Prizik researched it,” and that this citation is legally binding in the group chat.</p>'],
     settings: ['Settings',
-      '<p>Confidence level: <b>Maximum</b> (locked)<br>Source checking: <b>Optional</b><br>Josh Allen filter: <b>On</b> (cannot be disabled in the Toronto region)<br>Favorite teams: <b>Titans &amp; Flyers</b> (locked)<br>Favorite wrestler: <b>LA Knight</b> (locked)<br>Catchphrase: <b>Lemme talk to ya</b><br>Dark mode: Prizik researches by daylight only.</p>']
+      '<p>Confidence level: <b>Maximum</b> (locked)<br>Source checking: <b>Optional</b><br>Josh Allen filter: <b>On</b> (cannot be disabled in the Toronto region)<br>Favorite teams: <b>Titans &amp; Flyers</b> (locked)<br>Favorite wrestler: <b>LA Knight</b> (locked)<br>Catchphrase: <b>Lemme talk to ya</b><br>Jobber detector: <b>On</b> (locked, extremely sensitive)<br>Dark mode: Prizik researches by daylight only.</p>']
   };
   var scrim = document.getElementById('scrim');
   var modalTitle = document.getElementById('modalTitle');
