@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Prizsearch — Prizik-style research, instantly. Toronto's most confident search engine. Titans up, Flyers forever, Bills never." />
+<link rel="icon" href="data:," />
+<title>Prizsearch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: #fff;
+    color: #202124;
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  a { color: #202124; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button { font-family: inherit; cursor: pointer; }
+
+  /* ---------- top bar ---------- */
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 20px; font-size: 13.5px;
+  }
+  .nav-left, .nav-right { display: flex; align-items: center; gap: 22px; }
+  .nav-right a { color: #202124; }
+  .grid-btn {
+    width: 40px; height: 40px; border: 0; border-radius: 50%;
+    background: transparent; display: grid; place-items: center; padding: 0;
+  }
+  .grid-btn:hover { background: #f0f4f9; }
+  .grid-btn svg { width: 20px; height: 20px; fill: #5f6368; }
+  .signin {
+    background: #1a73e8; color: #fff; border: 0; border-radius: 20px;
+    padding: 9px 22px; font-size: 14px; font-weight: 500; min-height: 40px;
+  }
+  .signin:hover { background: #1765cc; box-shadow: 0 1px 3px rgba(60,64,67,.3); }
+
+  /* ---------- center ---------- */
+  main {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; padding: 24px 20px 48px; width: 100%;
+  }
+  .logo {
+    font-family: "Poppins", -apple-system, sans-serif;
+    font-weight: 500;
+    font-size: clamp(52px, 13vw, 96px);
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    margin: 0;
+    user-select: none;
+    white-space: nowrap;
+  }
+  .logo span { display: inline-block; transition: transform .18s ease; }
+  .logo span:hover { transform: translateY(-6px) rotate(-3deg); }
+  .c-blue { color: #4285f4; } .c-red { color: #ea4335; }
+  .c-yellow { color: #fbbc05; } .c-green { color: #34a853; }
+  .tagline {
+    margin: 6px 0 30px; color: #5f6368; font-size: 15px; text-align: center;
+  }
+  .tagline em { font-style: normal; color: #202124; font-weight: 600; }
+
+  .search-wrap { width: min(584px, 100%); position: relative; }
+  .search-box {
+    display: flex; align-items: center; gap: 4px;
+    border: 1px solid #dfe1e5; border-radius: 24px;
+    padding: 0 8px 0 16px; height: 48px; background: #fff;
+  }
+  .search-box:hover, .search-box:focus-within {
+    box-shadow: 0 1px 6px rgba(32,33,36,.28); border-color: transparent;
+  }
+  .search-box.open { border-radius: 24px 24px 0 0; box-shadow: 0 1px 6px rgba(32,33,36,.28); border-color: transparent; }
+  .search-box .mag { width: 20px; height: 20px; fill: #9aa0a6; flex: none; }
+  .search-box input {
+    flex: 1; min-width: 0; border: 0; outline: 0; font-size: 16px;
+    height: 100%; background: transparent; color: #202124; padding: 0 8px;
+  }
+  .icon-btn {
+    width: 40px; height: 40px; flex: none; border: 0; border-radius: 50%;
+    background: transparent; display: grid; place-items: center; padding: 0;
+  }
+  .icon-btn:hover { background: #f0f4f9; }
+  .icon-btn svg { width: 22px; height: 22px; }
+  .clear-btn { display: none; }
+  .clear-btn.show { display: grid; }
+  .clear-btn svg { width: 20px; height: 20px; fill: #5f6368; }
+  .divider { width: 1px; height: 26px; background: #dfe1e5; flex: none; display: none; }
+  .divider.show { display: block; }
+
+  .suggestions {
+    position: absolute; left: 0; right: 0; top: 100%; z-index: 20;
+    background: #fff; border-radius: 0 0 24px 24px;
+    box-shadow: 0 4px 6px rgba(32,33,36,.28);
+    padding: 6px 0 14px; display: none; overflow: hidden;
+  }
+  .suggestions.show { display: block; }
+  .suggestions::before {
+    content: ""; display: block; height: 1px; background: #e8eaed; margin: 0 16px 8px;
+  }
+  .sugg {
+    display: flex; align-items: center; gap: 14px; width: 100%;
+    border: 0; background: transparent; text-align: left;
+    padding: 8px 20px 8px 18px; font-size: 15.5px; color: #202124; min-height: 40px;
+  }
+  .sugg:hover, .sugg.active { background: #f0f4f9; }
+  .sugg svg { width: 18px; height: 18px; fill: #9aa0a6; flex: none; }
+  .sugg b { font-weight: 600; }
+
+  .buttons { display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; justify-content: center; }
+  .btn {
+    background: #f8f9fa; border: 1px solid #f8f9fa; border-radius: 6px;
+    color: #3c4043; font-size: 14px; padding: 0 18px; height: 40px; min-width: 150px;
+  }
+  .btn:hover { border-color: #dadce0; box-shadow: 0 1px 1px rgba(0,0,0,.1); color: #202124; }
+
+  .researching { margin-top: 38px; text-align: center; max-width: 640px; }
+  .researching p { margin: 0 0 12px; font-size: 13.5px; color: #5f6368; }
+  .researching p b { color: #202124; font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .chip {
+    border: 1px solid #dadce0; background: #fff; border-radius: 999px;
+    padding: 8px 14px; font-size: 13.5px; color: #3c4043; min-height: 36px;
+  }
+  .chip:hover { background: #f0f4f9; border-color: #c6d6f2; }
+  .watch { margin-top: 18px !important; }
+  .watch a { color: #1a73e8; font-weight: 600; }
+  .loc-note { color: #80868b; }
+
+  @keyframes shake {
+    0%,100% { transform: translateX(0); } 20% { transform: translateX(-7px); }
+    40% { transform: translateX(7px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); }
+  }
+  .shake { animation: shake .35s ease; }
+
+  /* ---------- footer ---------- */
+  footer { background: #f2f2f2; font-size: 14px; color: #3c4043; }
+  .foot-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px;
+    padding: 13px 24px;
+  }
+  .foot-row + .foot-row { border-top: 1px solid #dadce0; justify-content: space-between; }
+  .foot-group { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; }
+  footer a, footer button.linklike {
+    color: #3c4043; background: none; border: 0; padding: 4px 0;
+    font-size: 14px; min-height: 32px; display: inline-flex; align-items: center;
+  }
+  footer button.linklike:hover { text-decoration: underline; }
+  .leaf { display: inline-flex; align-items: center; gap: 7px; }
+  .leaf svg { width: 15px; height: 15px; fill: #34a853; }
+
+  /* ---------- toast + modal ---------- */
+  .toast {
+    position: fixed; left: 50%; bottom: calc(28px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    transform: translate(-50%, 16px); background: #202124; color: #e8eaed;
+    padding: 12px 20px; border-radius: 8px; font-size: 14px; opacity: 0;
+    pointer-events: none; transition: opacity .22s ease, transform .22s ease;
+    z-index: 50; max-width: min(92vw, 480px); text-align: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,.3);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  .scrim {
+    position: fixed; inset: 0; background: rgba(32,33,36,.5); z-index: 60;
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .scrim.show { display: flex; }
+  .modal {
+    background: #fff; border-radius: 16px; max-width: 440px; width: 100%;
+    padding: 28px 28px 22px; box-shadow: 0 12px 40px rgba(0,0,0,.3);
+  }
+  .modal h2 { margin: 0 0 10px; font-size: 20px; font-weight: 600; }
+  .modal p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.55; color: #3c4043; }
+  .modal .close {
+    margin-top: 8px; background: #1a73e8; color: #fff; border: 0;
+    border-radius: 20px; padding: 9px 24px; font-size: 14px; font-weight: 500; min-height: 40px;
+  }
+
+  @media (max-width: 640px) {
+    header { padding: 12px 14px; }
+    .nav-left, .nav-right { gap: 16px; }
+    .hide-mobile { display: none; }
+    .signin { padding: 8px 16px; }
+    main { justify-content: flex-start; padding-top: 9vh; }
+    .buttons { width: 100%; }
+    .btn { flex: 1; min-width: 0; }
+    .foot-row + .foot-row { justify-content: center; text-align: center; }
+    .foot-group { justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .logo span, .toast { transition: none; }
+    .shake { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav-left" aria-label="About">
+    <a href="#" data-modal="about">About</a>
+    <a href="#" data-modal="store" class="hide-mobile">Priz Store</a>
+  </nav>
+  <nav class="nav-right" aria-label="Account">
+    <a href="#" data-modal="mail" class="hide-mobile">Prizmail</a>
+    <a href="#" id="imagesLink">Images</a>
+    <button class="grid-btn" id="gridBtn" aria-label="Priz apps">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM6 14c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM6 20c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/></svg>
+    </button>
+    <button class="signin" id="signinBtn">Sign in</button>
+  </nav>
+</header>
+
+<main>
+  <h1 class="logo" aria-label="Prizsearch"><span class="c-blue">P</span><span class="c-red">r</span><span class="c-yellow">i</span><span class="c-blue">z</span><span class="c-green">s</span><span class="c-red">e</span><span class="c-yellow">a</span><span class="c-blue">r</span><span class="c-green">c</span><span class="c-red">h</span></h1>
+  <p class="tagline"><em>Prizik-style research,</em> instantly. No sources checked, all confidence retained — broadcasting from Toronto.</p>
+
+  <form class="search-wrap" id="searchForm" autocomplete="off" role="search">
+    <div class="search-box" id="searchBox">
+      <svg class="mag" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+      <input id="q" name="q" type="text" inputmode="search" aria-label="Search Prizsearch"
+             placeholder="Research it the Prizik way…" enterkeyhint="search" />
+      <button type="button" class="icon-btn clear-btn" id="clearBtn" aria-label="Clear search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+      <span class="divider" id="divider"></span>
+      <button type="button" class="icon-btn" id="micBtn" aria-label="Search by voice">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285f4" d="M12 15c1.66 0 3-1.34 3-3V6c0-1.66-1.34-3-3-3S9 4.34 9 6v6c0 1.66 1.34 3 3 3z"/><path fill="#34a853" d="M11 18.92v3.08c0 .55.45 1 1 1s1-.45 1-1v-3.08c-1.66.3-3.34.3-5 0z" opacity="0"/><path fill="#ea4335" d="M7 11H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2c0 2.76-2.24 5-5 5s-5-2.24-5-5z"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="lensBtn" aria-label="Search by image">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285f4" d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z"/><path fill="#ea4335" d="M9 2 7.17 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3.17L15 2H9zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/></svg>
+      </button>
+    </div>
+    <div class="suggestions" id="suggestions" role="listbox" aria-label="Search suggestions"></div>
+  </form>
+
+  <div class="buttons">
+    <button class="btn" id="searchBtn">Prizsearch Search</button>
+    <button class="btn" id="prizzyBtn">I&rsquo;m Feeling Prizzy</button>
+  </div>
+
+  <section class="researching" aria-label="Currently being researched">
+    <p><b>Prizik is currently researching:</b></p>
+    <div class="chips" id="chips"></div>
+    <p class="watch">Watch the researcher at work: <a href="https://www.twitch.tv/prizik" target="_blank" rel="noopener">twitch.tv/prizik</a> — variety streamer, a whole lot of CHEL, entirely too many NFL takes.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-row"><span>Toronto, Canada <span class="loc-note">(Bills Mafia: keep driving)</span></span></div>
+  <div class="foot-row">
+    <div class="foot-group">
+      <button class="linklike" data-modal="about">About Prizsearch</button>
+      <button class="linklike" data-modal="ads">Advertising</button>
+      <button class="linklike" data-modal="business">Business</button>
+      <button class="linklike" data-modal="how">How Prizsearch works</button>
+    </div>
+    <div class="foot-group">
+      <span class="leaf">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/></svg>
+        Carbon neutral since Prizik stopped printing results
+      </span>
+    </div>
+    <div class="foot-group">
+      <button class="linklike" data-modal="privacy">Privacy</button>
+      <button class="linklike" data-modal="terms">Terms</button>
+      <button class="linklike" data-modal="settings">Settings</button>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="scrim" id="scrim">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle"></h2>
+    <div id="modalBody"></div>
+    <button class="close" id="modalClose">Got it</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var input = document.getElementById('q');
+  var box = document.getElementById('searchBox');
+  var form = document.getElementById('searchForm');
+  var sugg = document.getElementById('suggestions');
+  var clearBtn = document.getElementById('clearBtn');
+  var divider = document.getElementById('divider');
+  var prizzyBtn = document.getElementById('prizzyBtn');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  var activeIdx = -1;
+  var currentSuggs = [];
+
+  var TOPICS = [
+    'is a hot dog a sandwich',
+    'how long can a goldfish remember',
+    'why is the sky blue actually',
+    'can penguins fly if they try hard enough',
+    'what does the fox say scientific answer',
+    'how many holes does a straw have',
+    'is cereal a soup',
+    'do fish get thirsty',
+    'why do we say bless you',
+    'can you hear in space movies lied',
+    'how tall was the tallest penguin',
+    'is water wet debate',
+    'why do onions make you cry',
+    'do sharks have bones',
+    'what color is a mirror'
+  ];
+
+  var FEATURED_TOPICS = [
+    'josh allen being overrated',
+    'buffalo bills super bowl losses',
+    'titans 2027 draft projections'
+  ];
+
+  var SPORTS_TOPICS = [
+    'are the flyers actually back',
+    'chel best deke tutorial',
+    'flyers stanley cup run starts now',
+    'why toronto beats buffalo at everything',
+    'nfl takes that will age perfectly'
+  ];
+
+  var FEELINGS = [
+    "I'm Feeling Prizzy",
+    "I'm Feeling Confidently Wrong",
+    "I'm Feeling Like Asking Prizik",
+    "I'm Feeling Curious",
+    "I'm Feeling Unverified",
+    "I'm Feeling Peer-Reviewed-ish",
+    "I'm Feeling Anti-Bills",
+    "I'm Feeling Titans Up",
+    "I'm Feeling Lucky (Prizik Edition)"
+  ];
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 3200);
+  }
+
+  function openUrl(url) {
+    var w = window.open(url, '_blank', 'noopener');
+    if (!w) window.location.href = url;
+  }
+
+  function go(query, lucky) {
+    var url = 'https://www.google.com/search?q=' + encodeURIComponent(query);
+    if (lucky) url += '&btnI=1';
+    openUrl(url);
+  }
+
+  function doSearch() {
+    var q = input.value.trim();
+    if (!q) {
+      box.classList.remove('shake');
+      void box.offsetWidth;
+      box.classList.add('shake');
+      input.focus();
+      toast('Prizik needs a topic. Even a vague one. Especially a vague one.');
+      return;
+    }
+    hideSuggs();
+    go(q, false);
+  }
+
+  /* ---- suggestions ---- */
+  function buildSuggs(q) {
+    var lower = q.toLowerCase();
+    if (lower.indexOf('josh allen') !== -1 || lower.indexOf('buffalo bills') !== -1 || /\bbills\b/.test(lower)) {
+      return [
+        'josh allen being overrated',
+        'josh allen turnovers compilation',
+        'buffalo bills super bowl losses',
+        'why bills fans are like this',
+        'titans vs bills prizik predicted it',
+        'josh allen prizik was right'
+      ];
+    }
+    var suffixes = [
+      '', ' explained simply', ' is it true', ' reddit',
+      ' near me', ' prizik take', ' how to',
+      ' prizik was right about this'
+    ];
+    return suffixes.map(function (s) { return q + s; });
+  }
+
+  function showSuggs() {
+    var q = input.value.trim();
+    if (!q) { hideSuggs(); return; }
+    currentSuggs = buildSuggs(q);
+    activeIdx = -1;
+    sugg.innerHTML = '';
+    currentSuggs.forEach(function (text, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sugg';
+      b.setAttribute('role', 'option');
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>';
+      var span = document.createElement('span');
+      if (text.indexOf(q) === 0) {
+        var strong = document.createElement('b');
+        strong.textContent = text.slice(q.length);
+        span.textContent = q;
+        span.appendChild(strong);
+      } else {
+        span.textContent = text;
+      }
+      b.appendChild(span);
+      b.addEventListener('mousedown', function (e) {
+        e.preventDefault();
+        input.value = text;
+        doSearch();
+      });
+      sugg.appendChild(b);
+    });
+    sugg.classList.add('show');
+    box.classList.add('open');
+  }
+
+  function hideSuggs() {
+    sugg.classList.remove('show');
+    box.classList.remove('open');
+    activeIdx = -1;
+  }
+
+  input.addEventListener('input', function () {
+    var has = input.value.length > 0;
+    clearBtn.classList.toggle('show', has);
+    divider.classList.toggle('show', has);
+    showSuggs();
+  });
+  input.addEventListener('focus', showSuggs);
+  input.addEventListener('blur', function () { setTimeout(hideSuggs, 120); });
+  input.addEventListener('keydown', function (e) {
+    var items = sugg.querySelectorAll('.sugg');
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (!items.length) return;
+      e.preventDefault();
+      activeIdx += (e.key === 'ArrowDown' ? 1 : -1);
+      if (activeIdx < 0) activeIdx = items.length - 1;
+      if (activeIdx >= items.length) activeIdx = 0;
+      items.forEach(function (el, i) { el.classList.toggle('active', i === activeIdx); });
+      input.value = currentSuggs[activeIdx];
+    } else if (e.key === 'Escape') {
+      hideSuggs();
+    }
+  });
+
+  clearBtn.addEventListener('click', function () {
+    input.value = '';
+    clearBtn.classList.remove('show');
+    divider.classList.remove('show');
+    hideSuggs();
+    input.focus();
+  });
+
+  form.addEventListener('submit', function (e) { e.preventDefault(); doSearch(); });
+  document.getElementById('searchBtn').addEventListener('click', doSearch);
+
+  /* ---- I'm Feeling Prizzy ---- */
+  var feelingTimer = null;
+  prizzyBtn.addEventListener('mouseenter', function () {
+    var i = 0;
+    feelingTimer = setInterval(function () {
+      i = (i + 1) % FEELINGS.length;
+      prizzyBtn.textContent = FEELINGS[i];
+    }, 650);
+  });
+  prizzyBtn.addEventListener('mouseleave', function () {
+    clearInterval(feelingTimer);
+    prizzyBtn.textContent = FEELINGS[0];
+  });
+  prizzyBtn.addEventListener('click', function () {
+    var q = input.value.trim();
+    if (q) { go(q, true); return; }
+    toast('Feeling Prizzy? Straight to the source: Prizik\u2019s Twitch clips.');
+    setTimeout(function () { openUrl('https://www.twitch.tv/prizik/clips'); }, 650);
+  });
+
+  /* ---- researching chips: featured topics always show, rest rotate each load ---- */
+  var chipsEl = document.getElementById('chips');
+  function pick(arr, n) {
+    return arr.slice().sort(function () { return Math.random() - 0.5; }).slice(0, n);
+  }
+  var shuffled = FEATURED_TOPICS.slice()
+    .concat(pick(SPORTS_TOPICS, 1), pick(TOPICS, 1))
+    .sort(function () { return Math.random() - 0.5; });
+  shuffled.forEach(function (topic) {
+    var c = document.createElement('button');
+    c.type = 'button';
+    c.className = 'chip';
+    c.textContent = topic;
+    c.addEventListener('click', function () { input.value = topic; doSearch(); });
+    chipsEl.appendChild(c);
+  });
+
+  /* ---- voice + lens ---- */
+  document.getElementById('micBtn').addEventListener('click', function () {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { toast('Voice search unavailable — Prizik recommends yelling at the screen instead.'); return; }
+    var rec = new SR();
+    rec.lang = 'en-US';
+    toast('Listening… state your research topic.');
+    rec.onresult = function (e) {
+      input.value = e.results[0][0].transcript;
+      doSearch();
+    };
+    rec.onerror = function () { toast('Prizik didn\u2019t catch that. Try typing it.'); };
+    rec.start();
+  });
+  document.getElementById('lensBtn').addEventListener('click', function () {
+    toast('Prizik Lens is just Prizik squinting at your photo. Results may vary.');
+  });
+
+  /* ---- top bar jokes ---- */
+  document.getElementById('imagesLink').addEventListener('click', function (e) {
+    e.preventDefault();
+    var q = input.value.trim() || 'prizik research';
+    var w = window.open('https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(q), '_blank', 'noopener');
+    if (!w) window.location.href = 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(q);
+  });
+  document.getElementById('gridBtn').addEventListener('click', function () {
+    toast('Priz apps: Prizmail, Priz Maps (a napkin of Toronto), Priz Sports (Titans & Flyers only — Bills scores redacted).');
+  });
+  document.getElementById('signinBtn').addEventListener('click', function () {
+    toast('You are already signed in as: Honorary Prizik Researcher (Toronto division).');
+  });
+
+  /* ---- footer modals ---- */
+  var MODALS = {
+    about: ['About Prizsearch',
+      '<p>Prizsearch is the world\u2019s leading search engine for <b>Prizik-style research</b>: ask a question with total confidence, accept the first answer that feels right, and present it to the group chat as settled science.</p><p>Named in honor of Prizik of Toronto, Canada — variety streamer at <b>twitch.tv/prizik</b> who plays a lot of games — and a whole lot of CHEL. Tennessee Titans loyalist, Philadelphia Flyers believer. His NFL takes are delivered with total certainty and zero hesitation.</p><p>Living that close to Buffalo has given him a lifelong immunity to Bills Mafia. Josh Allen content is filtered for his protection. And yours.</p>'],
+    store: ['The Priz Store',
+      '<p>Now selling: one (1) magnifying glass, a lab coat (one size, fits Prizik), a Titans jersey, a Flyers jersey, and a framed certificate that reads “Trust Me, I Researched It.”</p><p>Bills merchandise is not stocked, for reasons that should be obvious. All sales final. No refunds, only follow-up research.</p>'],
+    mail: ['Prizmail',
+      '<p>Your inbox contains one unread message:</p><p><b>Subject:</b> “did the research”<br><b>Body:</b> “it\u2019s true. trust.”</p>'],
+    ads: ['Advertising on Prizsearch',
+      '<p>Reach dozens of highly confident researchers. Ad rates start at one (1) compliment to Prizik.</p>'],
+    business: ['Prizsearch for Business',
+      '<p>Enterprise Prizsearch includes a second opinion (also Prizik, wearing a tie).</p>'],
+    how: ['How Prizsearch works',
+      '<p>1. You type a question.<br>2. Prizsearch hands it to Google, because Prizik is busy streaming — variety games, plenty of CHEL — and defending his latest NFL take.<br>3. You receive results with the full authority of Prizik-style research.</p><p>That\u2019s it. That\u2019s the algorithm. Titans up.</p>'],
+    privacy: ['Privacy',
+      '<p>Prizsearch stores nothing, tracks nothing, and remembers nothing — much like Prizik five minutes after researching something.</p><p>Your searches go to Google, whose privacy policy is considerably longer than this one.</p>'],
+    terms: ['Terms of Service',
+      '<p>By using Prizsearch you agree that any fact you find may be cited in conversation as “Prizik researched it,” and that this citation is legally binding in the group chat.</p>'],
+    settings: ['Settings',
+      '<p>Confidence level: <b>Maximum</b> (locked)<br>Source checking: <b>Optional</b><br>Josh Allen filter: <b>On</b> (cannot be disabled in the Toronto region)<br>Favorite teams: <b>Titans &amp; Flyers</b> (locked)<br>Dark mode: Prizik researches by daylight only.</p>']
+  };
+  var scrim = document.getElementById('scrim');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalBody = document.getElementById('modalBody');
+  document.querySelectorAll('[data-modal]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      var m = MODALS[el.getAttribute('data-modal')];
+      if (!m) return;
+      modalTitle.textContent = m[0];
+      modalBody.innerHTML = m[1];
+      scrim.classList.add('show');
+    });
+  });
+  function closeModal() { scrim.classList.remove('show'); }
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  scrim.addEventListener('click', function (e) { if (e.target === scrim) closeModal(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeModal();
+    if (e.key === '/' && document.activeElement !== input) {
+      e.preventDefault();
+      input.focus();
+    }
+  });
+
+  input.focus();
+})();
+</script>
+</body>
+</html>
