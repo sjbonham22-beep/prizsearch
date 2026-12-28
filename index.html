@@ -362,7 +362,7 @@
 
   function openUrl(url) {
     var w = window.open(url, '_blank', 'noopener');
-    if (!w) window.location.href = url;
+    
   }
 
   function go(query, lucky) {
@@ -552,7 +552,7 @@
     e.preventDefault();
     var q = input.value.trim() || 'prizik research';
     var w = window.open('https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(q), '_blank', 'noopener');
-    if (!w) window.location.href = 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(q);
+    
   });
   document.getElementById('gridBtn').addEventListener('click', function () {
     toast('Priz apps: Prizmail, Priz Maps (a napkin of Toronto), Priz Sports (Titans, Flyers & LA Knight only — Bills scores redacted).');
